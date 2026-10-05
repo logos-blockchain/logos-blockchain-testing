@@ -245,6 +245,11 @@ pub trait NodeControl: Send + Sync {
 /// Typed configuration and client access for a node control handle.
 #[async_trait]
 pub trait NodeControlHandle<E: Application>: NodeControl {
+    /// Returns the effective configuration retained for a managed node.
+    fn node_config(&self, _name: &str) -> Result<E::NodeConfig, DynError> {
+        Err("node configuration is not available for this deployer".into())
+    }
+
     async fn start_node_with_config(
         &self,
         _name: &str,

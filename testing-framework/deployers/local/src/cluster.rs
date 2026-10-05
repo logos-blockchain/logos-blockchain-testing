@@ -122,6 +122,11 @@ impl<E: LocalDeployerEnv> LocalCluster<E> {
         self.owner.nodes.node_client(name)
     }
 
+    pub fn node_config(&self, name: &str) -> Result<E::NodeConfig, DynError> {
+        self.owner.ensure_open()?;
+        Ok(self.owner.nodes.node_config(name)?)
+    }
+
     pub fn node_access(&self, name: &str) -> Result<NodeAccess, DynError> {
         self.owner.ensure_open()?;
         Ok(self.owner.nodes.node_access(name)?)
@@ -277,6 +282,10 @@ impl<E: LocalDeployerEnv> NodeControl for LocalCluster<E> {
 
 #[async_trait]
 impl<E: LocalDeployerEnv> NodeControlHandle<E> for LocalCluster<E> {
+    fn node_config(&self, name: &str) -> Result<E::NodeConfig, DynError> {
+        self.node_config(name)
+    }
+
     async fn start_node_with_config(
         &self,
         name: &str,

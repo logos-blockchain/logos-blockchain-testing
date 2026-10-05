@@ -334,6 +334,11 @@ impl<E: Application> ClusterHandle<E> {
         self.cluster_wait.clone()
     }
 
+    /// Returns the node configuration after start-time overrides and patches.
+    pub fn node_config(&self, name: &str) -> Result<E::NodeConfig, DynError> {
+        self.require_control()?.node_config(name)
+    }
+
     pub async fn node_access(&self, name: &str) -> Result<NodeAccess, DynError> {
         self.require_control()?.node_access(name).await
     }

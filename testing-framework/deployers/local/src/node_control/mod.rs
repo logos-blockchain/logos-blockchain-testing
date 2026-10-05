@@ -163,6 +163,17 @@ impl<E: LocalDeployerEnv> NodeManager<E> {
         state.clients_by_name.get(name).cloned()
     }
 
+    pub fn node_config(&self, name: &str) -> Result<E::NodeConfig, NodeManagerError> {
+        let state = self.lock_state();
+        let index = node_index(&state, name)?;
+        let node = state.nodes[index]
+            .as_ref()
+            .ok_or_else(|| NodeManagerError::NodeName {
+                name: name.to_owned(),
+            })?;
+        Ok(node.config().clone())
+    }
+
     pub fn node_access(&self, name: &str) -> Result<NodeAccess, NodeManagerError> {
         let state = self.lock_state();
         let index = node_index(&state, name)?;
@@ -724,6 +735,10 @@ impl<E: LocalDeployerEnv> NodeControl for NodeManager<E> {
 
 #[async_trait::async_trait]
 impl<E: LocalDeployerEnv> NodeControlHandle<E> for NodeManager<E> {
+    fn node_config(&self, name: &str) -> Result<E::NodeConfig, DynError> {
+        self.node_config(name).map_err(Into::into)
+    }
+
     async fn start_node_with_config(
         &self,
         name: &str,
@@ -1039,6 +1054,7 @@ mod tests {
         assert!(typed.node_client(name).is_none());
         assert!(manager.node_clients().snapshot().is_empty());
         assert!(control.node_access(name).await.is_err());
+        assert!(typed.node_config(name).is_err());
         control.stop_all().await.expect("stop empty cluster");
 
         control.start_node(name).await.expect("reuse cleared name");
@@ -1073,6 +1089,10 @@ mod tests {
             .expect("typed start with override and patch");
 
         assert_eq!(started.name, "node-0");
+        assert_eq!(
+            typed.node_config(&started.name).unwrap().api_port,
+            after_port
+        );
         assert_eq!(control.node_names(), vec![started.name.clone()]);
         assert_eq!(
             control
