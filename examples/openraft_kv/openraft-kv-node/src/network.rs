@@ -1,6 +1,6 @@
 //! HTTP transport used by OpenRaft to replicate between example nodes.
 
-use std::{collections::BTreeMap, sync::Arc};
+use std::{collections::BTreeMap, io::Cursor, sync::Arc};
 
 use openraft::{
     RaftNetworkFactory, RaftNetworkV2,
@@ -56,12 +56,16 @@ impl RaftNetworkFactory<TypeConfig> for HttpNetworkFactory {
 }
 
 impl RaftNetworkV2<TypeConfig> for HttpNetworkClient {
+    type SnapshotData = Cursor<Vec<u8>>;
+
     async fn append_entries(
         &mut self,
         rpc: openraft::raft::AppendEntriesRequest<TypeConfig>,
         _option: RPCOption,
-    ) -> Result<openraft::raft::AppendEntriesResponse<TypeConfig>, RPCError<TypeConfig>> {
-        self.post_rpc("raft/append", &rpc).await
+    ) -> Result<openraft::raft::AppendResult<TypeConfig>, RPCError<TypeConfig>> {
+        let result: openraft::raft::StreamAppendResult<TypeConfig> =
+            self.post_rpc("raft/append", &rpc).await?;
+        Ok(result.map_err(Into::into))
     }
 
     async fn vote(
@@ -75,7 +79,7 @@ impl RaftNetworkV2<TypeConfig> for HttpNetworkClient {
     async fn full_snapshot(
         &mut self,
         vote: VoteOf<TypeConfig>,
-        snapshot: SnapshotOf<TypeConfig>,
+        snapshot: SnapshotOf<TypeConfig, Self::SnapshotData>,
         _cancel: impl std::future::Future<Output = openraft::errors::ReplicationClosed>
         + openraft::OptionalSend
         + 'static,

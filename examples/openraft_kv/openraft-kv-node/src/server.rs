@@ -23,7 +23,7 @@ use crate::{
     network::HttpNetworkFactory,
     types::{
         AddLearnerRequest, AppendRpcResult, ChangeMembershipRequest, InitResult,
-        InstallSnapshotBody, MetricsResult, OpenRaftKvReadRequest, OpenRaftKvReadResponse,
+        InstallFullSnapshotBody, MetricsResult, OpenRaftKvReadRequest, OpenRaftKvReadResponse,
         OpenRaftKvState, OpenRaftKvWriteRequest, OpenRaftKvWriteResponse, SnapshotRpcResult,
         VoteRpcResult,
     },
@@ -248,15 +248,16 @@ async fn append(
         app.raft
             .append_entries(request)
             .await
-            .map_err(|err| err.to_string()),
+            .map(|result| result.map_err(Into::into))
+            .map_err(|error| error.to_string()),
     )
 }
 
 async fn snapshot(
     State(app): State<AppState>,
-    Json(request): Json<InstallSnapshotBody>,
+    Json(request): Json<InstallFullSnapshotBody>,
 ) -> Json<SnapshotRpcResult> {
-    let snapshot = openraft::alias::SnapshotOf::<TypeConfig> {
+    let snapshot = openraft::storage::Snapshot {
         meta: request.meta,
         snapshot: std::io::Cursor::new(request.data),
     };
