@@ -77,12 +77,13 @@ impl TemplateSource {
         let context = TeraContext::from_serialize(descriptor)
             .map_err(|source| TemplateError::Serialize { source })?;
 
-        tera::Tera::one_off(&self.contents, &context, false).map_err(|source| {
-            TemplateError::Render {
+        let mut tera = tera::Tera::default();
+        tera.register_filter("json_encode", json_encode);
+        tera.render_str(&self.contents, &context, false)
+            .map_err(|source| TemplateError::Render {
                 path: self.path.clone(),
                 source,
-            }
-        })
+            })
     }
 
     fn write(&self, descriptor: &ComposeDescriptor, output: &Path) -> Result<(), TemplateError> {
@@ -92,6 +93,10 @@ impl TemplateSource {
             source,
         })
     }
+}
+
+fn json_encode(value: tera::Value, _: tera::Kwargs, _: &tera::State) -> tera::TeraResult<String> {
+    serde_json::to_string(&value).map_err(tera::Error::message)
 }
 
 /// Resolve the repository root, respecting `CARGO_WORKSPACE_DIR` override.
