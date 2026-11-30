@@ -10,11 +10,11 @@ Three GitHub Actions workflows live in `.github/workflows/`.
 
 ### `lint.yml`
 
-Runs on every push and pull request, with per-ref concurrency cancellation. All jobs pin the `nightly-2025-09-14` toolchain and cache `~/.cargo/registry`, `~/.cargo/git`, and `target/` keyed on `Cargo.lock`.
+Runs on every push and pull request, with per-ref concurrency cancellation. All jobs pin the `nightly-2026-09-26` toolchain and cache `~/.cargo/registry`, `~/.cargo/git`, and `target/` keyed on `Cargo.lock`.
 
 | Job | Command | Checks |
 |---|---|---|
-| `fmt` | `cargo +nightly-2025-09-14 fmt --all -- --check` | formatting |
+| `fmt` | `cargo +nightly-2026-09-26 fmt --all -- --check` | formatting |
 | `clippy` | `cargo clippy --all --all-targets --all-features -- -D warnings` | lints, warnings as errors |
 | `deny` | `cargo deny check -c .cargo-deny.toml --show-stats -D warnings` | licenses, advisories, bans |
 | `taplo` | `taplo fmt --check` and `taplo lint` | TOML formatting and lints |
