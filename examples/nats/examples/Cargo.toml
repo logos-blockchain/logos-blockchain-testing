@@ -23,7 +23,7 @@ testing-framework-app            = { workspace = true }
 testing-framework-core           = { workspace = true }
 testing-framework-runner-compose = { workspace = true }
 testing-framework-runner-local   = { workspace = true }
-tokio                            = { workspace = true, features = ["full"] }
+tokio                            = { features = ["full"], workspace = true }
 tracing                          = { workspace = true }
-tracing-subscriber               = { version = "0.3", features = ["env-filter"] }
+tracing-subscriber               = { features = ["env-filter"], version = "0.3" }
 which                            = "6.0"

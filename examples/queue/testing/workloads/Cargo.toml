@@ -11,5 +11,5 @@ queue-runtime-ext      = { path = "../integration" }
 serde                  = { workspace = true }
 testing-framework-app  = { workspace = true }
 testing-framework-core = { workspace = true }
-tokio                  = { workspace = true, features = ["full"] }
+tokio                  = { features = ["full"], workspace = true }
 tracing                = { workspace = true }

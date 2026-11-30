@@ -11,5 +11,5 @@ testing-framework-core = { workspace = true }
 
 async-trait  = { workspace = true }
 futures-util = "0.3"
-tokio        = { workspace = true, features = ["full"] }
+tokio        = { features = ["full"], workspace = true }
 tracing      = { workspace = true }

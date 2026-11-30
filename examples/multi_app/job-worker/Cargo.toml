@@ -9,8 +9,8 @@ anyhow             = "1.0"
 axum               = "0.7"
 kvstore-node       = { path = "../../kvstore/kvstore-node" }
 queue-node         = { path = "../../queue/queue-node" }
-reqwest            = { workspace = true, features = ["json"] }
+reqwest            = { features = ["json"], workspace = true }
 serde              = { workspace = true }
-tokio              = { workspace = true, features = ["full"] }
+tokio              = { features = ["full"], workspace = true }
 tracing            = { workspace = true }
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-subscriber = { features = ["env-filter"], version = "0.3" }

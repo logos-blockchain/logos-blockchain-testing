@@ -11,5 +11,5 @@ testing-framework-runner-local   = { workspace = true }
 
 async-nats  = "0.47"
 async-trait = { workspace = true }
-reqwest     = { workspace = true, features = ["json"] }
+reqwest     = { features = ["json"], workspace = true }
 serde       = { workspace = true }
