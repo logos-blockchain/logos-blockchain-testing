@@ -288,11 +288,7 @@ fn validate_deployment_shape(
     name: &str,
     namespace: &str,
 ) -> Result<(), K8sAttachedControlError> {
-    let replicas = deployment
-        .spec
-        .as_ref()
-        .and_then(|spec| spec.replicas)
-        .unwrap_or(1);
+    let replicas = deployment.spec.replicas.unwrap_or(1);
     if replicas == 0 || replicas == 1 {
         return Ok(());
     }
@@ -414,10 +410,10 @@ mod tests {
 
     fn deployment_with_replicas(replicas: Option<i32>) -> Deployment {
         Deployment {
-            spec: Some(DeploymentSpec {
+            spec: DeploymentSpec {
                 replicas,
                 ..Default::default()
-            }),
+            },
             ..Default::default()
         }
     }

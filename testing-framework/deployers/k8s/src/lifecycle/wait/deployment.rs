@@ -65,11 +65,7 @@ async fn check_deployment_ready(
 }
 
 fn ensure_ready_replicas(deployment: Deployment) -> Result<(), DeploymentWaitError> {
-    let desired = deployment
-        .spec
-        .as_ref()
-        .and_then(|spec| spec.replicas)
-        .unwrap_or(1);
+    let desired = deployment.spec.replicas.unwrap_or(1);
     let ready = deployment
         .status
         .as_ref()

@@ -1083,11 +1083,7 @@ pub(crate) async fn wait_for_replicas(
                 .as_ref()
                 .and_then(|status| status.ready_replicas)
                 .unwrap_or(0);
-            let current = deployment
-                .spec
-                .as_ref()
-                .and_then(|spec| spec.replicas)
-                .unwrap_or(1);
+            let current = deployment.spec.replicas.unwrap_or(1);
             if ready == 0 && current == 0 {
                 Ok(())
             } else {
