@@ -27,7 +27,7 @@ repos:
           - -D
           - warnings
   - repo: https://github.com/bnjbvr/cargo-machete
-    rev: 78beac95c8fd7c25bdfb194415128523e41512d5 # 0.19.1
+    rev: 431e75731b681a69a4cfdeb1315b505778bb5c70 # 0.10.1
     hooks:
       - id: cargo-machete
   - repo: local
