@@ -205,12 +205,9 @@ impl<E: K8sDeployEnv> ManualCluster<E> {
             });
         }
 
-        crate::ensure_rustls_provider_installed();
-        let config = Config::infer()
+        let config = crate::infer_kube_config()
             .await
-            .map_err(|source| ManualClusterError::ClientInit {
-                source: kube::Error::InferConfig(source),
-            })?;
+            .map_err(|source| ManualClusterError::ClientInit { source })?;
         let client = Client::try_from(config.clone())
             .map_err(|source| ManualClusterError::ClientInit { source })?;
         let assets = prepare_stack::<E>(&topology, observability.metrics_otlp_ingest_url.as_ref())
