@@ -4,6 +4,9 @@ license.workspace = true
 name              = "openraft-kv-runtime-workloads"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 anyhow                  = "1.0"
 async-trait             = { workspace = true }

@@ -4,6 +4,9 @@ license.workspace = true
 name              = "nats-runtime-workloads"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 nats-runtime-ext       = { path = "../integration" }
 testing-framework-app  = { workspace = true }

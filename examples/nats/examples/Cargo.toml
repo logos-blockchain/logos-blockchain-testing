@@ -4,6 +4,9 @@ license.workspace = true
 name              = "nats-examples"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [[bin]]
 name = "nats_basic_roundtrip"
 path = "src/bin/basic_roundtrip.rs"

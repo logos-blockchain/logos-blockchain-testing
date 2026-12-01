@@ -4,6 +4,9 @@ license.workspace = true
 name              = "pubsub-node"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [[bin]]
 name = "pubsub-node"
 path = "src/main.rs"

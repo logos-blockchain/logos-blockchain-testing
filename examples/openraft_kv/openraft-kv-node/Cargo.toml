@@ -4,6 +4,9 @@ license.workspace = true
 name              = "openraft-kv-node"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [[bin]]
 name = "openraft-kv-node"
 path = "src/main.rs"

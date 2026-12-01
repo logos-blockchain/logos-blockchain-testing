@@ -4,6 +4,9 @@ license.workspace = true
 name              = "openraft-kv-runtime-ext"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 async-trait                      = { workspace = true }
 openraft-kv-node                 = { path = "../../openraft-kv-node" }

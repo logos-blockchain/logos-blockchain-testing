@@ -4,6 +4,9 @@ license.workspace = true
 name              = "multi-app-job-worker"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 anyhow             = "1.0"
 axum               = "0.7"

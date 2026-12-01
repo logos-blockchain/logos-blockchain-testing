@@ -4,6 +4,9 @@ license.workspace = true
 name              = "kvstore-node"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [[bin]]
 name = "kvstore-node"
 path = "src/main.rs"

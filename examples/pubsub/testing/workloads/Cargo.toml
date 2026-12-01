@@ -4,6 +4,9 @@ license.workspace = true
 name              = "pubsub-runtime-workloads"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 pubsub-node            = { path = "../../pubsub-node" }
 pubsub-runtime-ext     = { path = "../integration" }

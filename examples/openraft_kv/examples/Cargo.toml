@@ -4,6 +4,9 @@ license.workspace = true
 name              = "openraft-kv-examples"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [[bin]]
 name = "openraft_kv_basic_failover"
 path = "src/bin/basic_failover.rs"

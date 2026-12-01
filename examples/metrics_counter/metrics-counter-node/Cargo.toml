@@ -4,6 +4,9 @@ license.workspace = true
 name              = "metrics-counter-node"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [[bin]]
 name = "metrics-counter-node"
 path = "src/main.rs"

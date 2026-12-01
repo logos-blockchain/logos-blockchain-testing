@@ -4,6 +4,9 @@ license.workspace = true
 name              = "kvstore-runtime-workloads"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 kvstore-node           = { path = "../../kvstore-node" }
 kvstore-runtime-ext    = { path = "../integration" }

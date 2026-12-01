@@ -4,6 +4,9 @@ license.workspace = true
 name              = "redis-streams-runtime-workloads"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 redis-streams-runtime-ext = { path = "../integration" }
 testing-framework-app     = { workspace = true }

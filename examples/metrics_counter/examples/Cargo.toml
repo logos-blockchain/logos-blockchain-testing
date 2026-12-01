@@ -4,6 +4,9 @@ license.workspace = true
 name              = "metrics-counter-examples"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [[bin]]
 name = "metrics_counter_compose_prometheus_expectation"
 path = "src/bin/compose_prometheus_expectation.rs"

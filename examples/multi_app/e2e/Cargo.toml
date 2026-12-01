@@ -4,6 +4,9 @@ license.workspace = true
 name              = "multi-app-e2e"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 async-trait                      = { workspace = true }
 queue-node                       = { path = "../../queue/queue-node" }
