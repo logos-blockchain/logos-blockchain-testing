@@ -17,11 +17,11 @@ anyhow            = "1"
 axum              = { default-features = false, features = ["http1", "http2", "json", "tokio"], version = "0.7.5" }
 cfgsync-artifacts = { workspace = true }
 reqwest           = { features = ["json"], workspace = true }
-serde             = { default-features = false, features = ["derive"], version = "1" }
+serde             = { features = ["derive", "std"], workspace = true }
 serde_json        = { workspace = true }
 serde_yaml        = { workspace = true }
 thiserror         = { workspace = true }
-tokio             = { default-features = false, features = ["macros", "net", "rt-multi-thread"], version = "1" }
+tokio             = { features = ["macros", "net", "rt-multi-thread"], workspace = true }
 
 [dev-dependencies]
 tempfile = { workspace = true }

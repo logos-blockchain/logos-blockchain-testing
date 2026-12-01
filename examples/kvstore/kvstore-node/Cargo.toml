@@ -15,7 +15,7 @@ path = "src/main.rs"
 axum       = "0.7"
 tower-http = { features = ["trace"], version = "0.6" }
 
-serde      = { workspace = true }
+serde      = { features = ["derive", "std"], workspace = true }
 serde_yaml = { workspace = true }
 
 tokio              = { features = ["full"], workspace = true }

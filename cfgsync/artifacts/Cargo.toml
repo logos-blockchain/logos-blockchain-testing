@@ -13,5 +13,5 @@ version     = { workspace = true }
 workspace = true
 
 [dependencies]
-serde     = { workspace = true }
+serde     = { features = ["derive", "std"], workspace = true }
 thiserror = { workspace = true }

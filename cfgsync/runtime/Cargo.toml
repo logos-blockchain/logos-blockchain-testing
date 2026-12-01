@@ -19,10 +19,10 @@ cfgsync-adapter   = { workspace = true }
 cfgsync-artifacts = { workspace = true }
 cfgsync-core      = { workspace = true }
 clap              = { features = ["derive"], version = "4" }
-serde             = { workspace = true }
+serde             = { features = ["derive", "std"], workspace = true }
 serde_yaml        = { workspace = true }
 thiserror         = { workspace = true }
-tokio             = { default-features = false, features = ["macros", "net", "rt-multi-thread"], version = "1" }
+tokio             = { features = ["macros", "net", "rt-multi-thread"], workspace = true }
 tracing           = { workspace = true }
 
 [dev-dependencies]

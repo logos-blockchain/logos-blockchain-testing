@@ -13,7 +13,7 @@ testing-framework-app       = { workspace = true }
 testing-framework-core      = { workspace = true }
 
 async-trait = { workspace = true }
-serde       = { workspace = true }
+serde       = { features = ["derive", "std"], workspace = true }
 serde_json  = { workspace = true }
 tokio       = { features = ["full"], workspace = true }
 tracing     = { workspace = true }

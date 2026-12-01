@@ -13,7 +13,7 @@ axum               = "0.7"
 kvstore-node       = { path = "../../kvstore/kvstore-node" }
 queue-node         = { path = "../../queue/queue-node" }
 reqwest            = { features = ["json"], workspace = true }
-serde              = { workspace = true }
+serde              = { features = ["derive", "std"], workspace = true }
 tokio              = { features = ["full"], workspace = true }
 tracing            = { workspace = true }
 tracing-subscriber = { features = ["env-filter"], version = "0.3" }

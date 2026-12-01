@@ -15,4 +15,4 @@ testing-framework-runner-local   = { workspace = true }
 async-nats  = "0.47"
 async-trait = { workspace = true }
 reqwest     = { features = ["json"], workspace = true }
-serde       = { workspace = true }
+serde       = { features = ["derive", "std"], workspace = true }

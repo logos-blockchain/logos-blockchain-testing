@@ -21,11 +21,11 @@ k8s-openapi            = { features = ["latest"], version = "0.29" }
 kube                   = { default-features = false, features = ["client", "runtime", "rustls-tls"], version = "5.2" }
 reqwest                = { features = ["json"], workspace = true }
 rustls                 = { default-features = false, features = ["ring"], version = "0.23" }
-serde                  = { workspace = true }
+serde                  = { features = ["derive", "std"], workspace = true }
 serde_json             = { workspace = true }
 serde_yaml             = { workspace = true }
 tempfile               = { workspace = true }
-testing-framework-core = { path = "../../core" }
+testing-framework-core = { workspace = true }
 thiserror              = { workspace = true }
 tokio                  = { features = ["macros", "net", "process", "rt-multi-thread", "sync", "time"], workspace = true }
 tokio-retry            = "0.3.2"

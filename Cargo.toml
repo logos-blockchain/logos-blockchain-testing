@@ -60,7 +60,7 @@ unsafe_code = "allow"
 all = "allow"
 
 [workspace.dependencies]
-# Local testing framework crates
+# Local crates
 cfgsync-adapter                  = { default-features = false, path = "cfgsync/adapter" }
 cfgsync-artifacts                = { default-features = false, path = "cfgsync/artifacts" }
 cfgsync-core                     = { default-features = false, path = "cfgsync/core" }
@@ -71,18 +71,19 @@ testing-framework-runner-compose = { default-features = false, path = "testing-f
 testing-framework-runner-k8s     = { default-features = false, path = "testing-framework/deployers/k8s" }
 testing-framework-runner-local   = { default-features = false, path = "testing-framework/deployers/local" }
 testing-framework-tools          = { default-features = false, path = "tools" }
+
 # External crates
 async-trait       = { default-features = false, version = "0.1" }
-openraft          = { default-features = true, features = ["serde", "type-alias"], version = "0.10.0-alpha.17" }
-openraft-memstore = { default-features = true, version = "0.10.0-alpha.17" }
+openraft          = { default-features = false, version = "0.10.0-alpha.17" }
+openraft-memstore = { default-features = false, version = "0.10.0-alpha.17" }
 parking_lot       = { default-features = false, version = "0.12" }
-rand              = { default-features = false, features = ["std", "std_rng"], version = "0.8" }
+rand              = { default-features = false, version = "0.8" }
 reqwest           = { default-features = false, version = "0.12" }
-serde             = { default-features = true, features = ["derive"], version = "1.0" }
+serde             = { default-features = false, version = "1.0" }
 serde_json        = { default-features = false, version = "1.0" }
 serde_yaml        = { default-features = false, version = "0.9.33" }
 tempfile          = { default-features = false, version = "3" }
 thiserror         = { default-features = false, version = "2.0" }
 tokio             = { default-features = false, version = "1" }
 tracing           = { default-features = false, version = "0.1" }
-uuid              = { default-features = false, features = ["v4"], version = "1" }
+uuid              = { default-features = false, version = "1" }

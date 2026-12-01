@@ -17,19 +17,19 @@ anyhow                      = "1"
 async-trait                 = { workspace = true }
 futures                     = { default-features = false, features = ["std"], version = "0.3" }
 reqwest                     = { features = ["json"], workspace = true }
-serde                       = { features = ["derive"], workspace = true }
+serde                       = { features = ["derive", "std"], workspace = true }
 serde_json                  = { workspace = true }
 tempfile                    = { workspace = true }
 tera                        = "2.4"
-testing-framework-container = { path = "../../container" }
-testing-framework-core      = { path = "../../core" }
+testing-framework-container = { workspace = true }
+testing-framework-core      = { workspace = true }
 testing-framework-tools     = { workspace = true }
 thiserror                   = { workspace = true }
 tokio                       = { features = ["io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"], workspace = true }
 tokio-retry                 = "0.3.2"
 tracing                     = { workspace = true }
 url                         = { version = "2" }
-uuid                        = { features = ["std"], workspace = true }
+uuid                        = { features = ["std", "v4"], workspace = true }
 
 [dev-dependencies]
 serde_json = { workspace = true }

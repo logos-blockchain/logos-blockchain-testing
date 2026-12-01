@@ -17,7 +17,7 @@ axum               = "0.7"
 clap               = { features = ["derive"], version = "4.0" }
 prometheus         = "0.14"
 reqwest            = { features = ["json"], workspace = true }
-serde              = { workspace = true }
+serde              = { features = ["derive", "std"], workspace = true }
 serde_yaml         = { workspace = true }
 tokio              = { features = ["full"], workspace = true }
 tower-http         = { features = ["trace"], version = "0.6" }

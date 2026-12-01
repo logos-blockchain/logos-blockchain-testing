@@ -14,7 +14,7 @@ kvstore-runtime-ext            = { path = "../../kvstore/testing/integration" }
 queue-node                     = { path = "../../queue/queue-node" }
 queue-runtime-ext              = { path = "../../queue/testing/integration" }
 reqwest                        = { features = ["json"], workspace = true }
-serde                          = { workspace = true }
+serde                          = { features = ["derive", "std"], workspace = true }
 testing-framework-app          = { workspace = true }
 testing-framework-container    = { workspace = true }
 testing-framework-core         = { workspace = true }
