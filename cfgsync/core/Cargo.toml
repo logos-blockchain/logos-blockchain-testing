@@ -13,8 +13,8 @@ version     = { workspace = true }
 workspace = true
 
 [dependencies]
-anyhow            = "1"
-axum              = { default-features = false, features = ["http1", "http2", "json", "tokio"], version = "0.7.5" }
+anyhow            = { features = ["std"], workspace = true }
+axum              = { features = ["http1", "http2", "json", "tokio"], workspace = true }
 cfgsync-artifacts = { workspace = true }
 reqwest           = { features = ["json"], workspace = true }
 serde             = { features = ["derive", "std"], workspace = true }

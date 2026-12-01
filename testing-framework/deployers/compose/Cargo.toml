@@ -13,22 +13,22 @@ version               = "0.1.0"
 workspace = true
 
 [dependencies]
-anyhow                      = "1"
+anyhow                      = { features = ["std"], workspace = true }
 async-trait                 = { workspace = true }
-futures                     = { default-features = false, features = ["std"], version = "0.3" }
+futures                     = { features = ["std"], workspace = true }
 reqwest                     = { features = ["json"], workspace = true }
 serde                       = { features = ["derive", "std"], workspace = true }
 serde_json                  = { workspace = true }
 tempfile                    = { workspace = true }
-tera                        = "2.4"
+tera                        = { workspace = true }
 testing-framework-container = { workspace = true }
 testing-framework-core      = { workspace = true }
 testing-framework-tools     = { workspace = true }
 thiserror                   = { workspace = true }
 tokio                       = { features = ["io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"], workspace = true }
-tokio-retry                 = "0.3.2"
+tokio-retry                 = { features = ["rand"], workspace = true }
 tracing                     = { workspace = true }
-url                         = { version = "2" }
+url                         = { features = ["std"], workspace = true }
 uuid                        = { features = ["std", "v4"], workspace = true }
 
 [dev-dependencies]

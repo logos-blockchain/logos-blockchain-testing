@@ -12,16 +12,26 @@ name = "kvstore-node"
 path = "src/main.rs"
 
 [dependencies]
-axum       = "0.7"
-tower-http = { features = ["trace"], version = "0.6" }
+axum = { features = [
+  "form",
+  "http1",
+  "json",
+  "matched-path",
+  "original-uri",
+  "query",
+  "tokio",
+  "tower-log",
+  "tracing",
+], workspace = true }
+tower-http = { features = ["trace"], workspace = true }
 
 serde      = { features = ["derive", "std"], workspace = true }
 serde_yaml = { workspace = true }
 
 tokio              = { features = ["full"], workspace = true }
 tracing            = { workspace = true }
-tracing-subscriber = { features = ["env-filter"], version = "0.3" }
+tracing-subscriber = { features = ["ansi", "env-filter", "fmt", "smallvec", "std", "tracing-log"], workspace = true }
 
-anyhow  = "1.0"
-clap    = { features = ["derive"], version = "4.0" }
+anyhow  = { features = ["std"], workspace = true }
+clap    = { features = ["color", "derive", "error-context", "help", "std", "suggestions", "usage"], workspace = true }
 reqwest = { features = ["json"], workspace = true }

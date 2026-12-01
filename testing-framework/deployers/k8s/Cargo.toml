@@ -13,14 +13,14 @@ version               = "0.1.0"
 workspace = true
 
 [dependencies]
-anyhow                 = "1"
+anyhow                 = { features = ["std"], workspace = true }
 async-trait            = { workspace = true }
 cfgsync-artifacts      = { workspace = true }
 cfgsync-core           = { workspace = true }
-k8s-openapi            = { features = ["latest"], version = "0.29" }
-kube                   = { default-features = false, features = ["client", "runtime", "rustls-tls"], version = "5.2" }
+k8s-openapi            = { features = ["latest", "std"], workspace = true }
+kube                   = { features = ["client", "runtime", "rustls-tls"], workspace = true }
 reqwest                = { features = ["json"], workspace = true }
-rustls                 = { default-features = false, features = ["ring"], version = "0.23" }
+rustls                 = { features = ["ring"], workspace = true }
 serde                  = { features = ["derive", "std"], workspace = true }
 serde_json             = { workspace = true }
 serde_yaml             = { workspace = true }
@@ -28,9 +28,9 @@ tempfile               = { workspace = true }
 testing-framework-core = { workspace = true }
 thiserror              = { workspace = true }
 tokio                  = { features = ["macros", "net", "process", "rt-multi-thread", "sync", "time"], workspace = true }
-tokio-retry            = "0.3.2"
+tokio-retry            = { features = ["rand"], workspace = true }
 tracing                = { workspace = true }
-url                    = { version = "2" }
+url                    = { features = ["std"], workspace = true }
 
 [dev-dependencies]
 testing-framework-app = { workspace = true }

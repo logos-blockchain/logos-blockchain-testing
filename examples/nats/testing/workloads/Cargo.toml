@@ -13,6 +13,6 @@ testing-framework-app  = { workspace = true }
 testing-framework-core = { workspace = true }
 
 async-trait  = { workspace = true }
-futures-util = "0.3"
+futures-util = { features = ["async-await", "async-await-macro", "std"], workspace = true }
 tokio        = { features = ["full"], workspace = true }
 tracing      = { workspace = true }

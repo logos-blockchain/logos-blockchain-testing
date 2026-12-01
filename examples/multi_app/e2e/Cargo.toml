@@ -19,7 +19,7 @@ testing-framework-runner-compose = { workspace = true }
 tokio                            = { features = ["full"], workspace = true }
 
 [dev-dependencies]
-anyhow                       = "1"
+anyhow                       = { features = ["std"], workspace = true }
 kvstore-runtime-ext          = { path = "../../kvstore/testing/integration" }
 multi-app-fixture            = { path = "../fixture" }
 pubsub-runtime-ext           = { path = "../../pubsub/testing/integration" }

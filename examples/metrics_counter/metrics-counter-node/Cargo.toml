@@ -12,14 +12,24 @@ name = "metrics-counter-node"
 path = "src/main.rs"
 
 [dependencies]
-anyhow             = "1.0"
-axum               = "0.7"
-clap               = { features = ["derive"], version = "4.0" }
-prometheus         = "0.14"
-reqwest            = { features = ["json"], workspace = true }
-serde              = { features = ["derive", "std"], workspace = true }
-serde_yaml         = { workspace = true }
-tokio              = { features = ["full"], workspace = true }
-tower-http         = { features = ["trace"], version = "0.6" }
-tracing            = { workspace = true }
-tracing-subscriber = { features = ["env-filter"], version = "0.3" }
+anyhow = { features = ["std"], workspace = true }
+axum = { features = [
+  "form",
+  "http1",
+  "json",
+  "matched-path",
+  "original-uri",
+  "query",
+  "tokio",
+  "tower-log",
+  "tracing",
+], workspace = true }
+clap = { features = ["color", "derive", "error-context", "help", "std", "suggestions", "usage"], workspace = true }
+prometheus = { features = ["protobuf"], workspace = true }
+reqwest = { features = ["json"], workspace = true }
+serde = { features = ["derive", "std"], workspace = true }
+serde_yaml = { workspace = true }
+tokio = { features = ["full"], workspace = true }
+tower-http = { features = ["trace"], workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { features = ["ansi", "env-filter", "fmt", "smallvec", "std", "tracing-log"], workspace = true }
