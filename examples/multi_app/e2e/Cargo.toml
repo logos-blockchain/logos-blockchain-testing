@@ -6,7 +6,6 @@ version.workspace = true
 
 [dependencies]
 async-trait                      = { workspace = true }
-multi-app-fixture                = { path = "../fixture" }
 queue-node                       = { path = "../../queue/queue-node" }
 queue-runtime-ext                = { path = "../../queue/testing/integration" }
 serde                            = { features = ["derive"], workspace = true }
@@ -19,6 +18,7 @@ tokio                            = { features = ["full"], workspace = true }
 [dev-dependencies]
 anyhow                       = "1"
 kvstore-runtime-ext          = { path = "../../kvstore/testing/integration" }
+multi-app-fixture            = { path = "../fixture" }
 pubsub-runtime-ext           = { path = "../../pubsub/testing/integration" }
 serde_json                   = { workspace = true }
 testing-framework-runner-k8s = { workspace = true }

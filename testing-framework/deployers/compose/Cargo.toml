@@ -23,13 +23,13 @@ tempfile                    = { workspace = true }
 tera                        = "2.4"
 testing-framework-container = { path = "../../container" }
 testing-framework-core      = { path = "../../core" }
-testing-framework-tools     = { path = "../../../tools" }
+testing-framework-tools     = { workspace = true }
 thiserror                   = { workspace = true }
 tokio                       = { features = ["io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"], workspace = true }
 tokio-retry                 = "0.3.2"
 tracing                     = { workspace = true }
 url                         = { version = "2" }
-uuid                        = { features = ["v4"], version = "1" }
+uuid                        = { features = ["std"], workspace = true }
 
 [dev-dependencies]
 serde_json = { workspace = true }
