@@ -13,13 +13,13 @@ testing-framework-runner-compose = { workspace = true }
 testing-framework-runner-local   = { workspace = true }
 
 async-nats = { features = [
+  "aws-lc-rs",
   "crypto",
   "jetstream",
   "kv",
   "nkeys",
   "nuid",
   "object-store",
-  "ring",
   "server_2_10",
   "server_2_11",
   "server_2_12",
