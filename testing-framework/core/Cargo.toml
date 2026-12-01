@@ -24,7 +24,7 @@ cfgsync-core          = { workspace = true }
 futures               = { features = ["std"], workspace = true }
 parking_lot           = { workspace = true }
 prometheus-http-query = { features = ["default"], workspace = true }
-rand                  = { features = ["std", "std_rng"], workspace = true }
+rand                  = { features = ["thread_rng"], workspace = true }
 reqwest               = { features = ["json"], workspace = true }
 serde                 = { features = ["derive", "std"], workspace = true }
 serde_json            = { workspace = true }

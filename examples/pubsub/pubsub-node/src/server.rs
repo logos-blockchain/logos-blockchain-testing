@@ -163,5 +163,5 @@ async fn send_frame(
 ) -> Result<(), axum::Error> {
     let payload = serde_json::to_string(frame)
         .map_err(|error| axum::Error::new(std::io::Error::other(error.to_string())))?;
-    sender.send(Message::Text(payload)).await
+    sender.send(Message::Text(payload.into())).await
 }
