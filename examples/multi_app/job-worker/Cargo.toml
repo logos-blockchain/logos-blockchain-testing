@@ -5,7 +5,6 @@ name              = "multi-app-job-worker"
 version.workspace = true
 
 [lints]
-workspace = true
 
 [dependencies]
 anyhow = { features = ["std"], workspace = true }

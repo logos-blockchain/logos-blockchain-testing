@@ -5,7 +5,6 @@ name              = "nats-runtime-workloads"
 version.workspace = true
 
 [lints]
-workspace = true
 
 [dependencies]
 nats-runtime-ext       = { path = "../integration" }

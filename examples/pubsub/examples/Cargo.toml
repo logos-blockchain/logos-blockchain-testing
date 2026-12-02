@@ -5,7 +5,6 @@ name              = "pubsub-examples"
 version.workspace = true
 
 [lints]
-workspace = true
 
 [[bin]]
 name = "pubsub_basic_ws_roundtrip"

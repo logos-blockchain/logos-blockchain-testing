@@ -5,7 +5,6 @@ name              = "metrics-counter-runtime-workloads"
 version.workspace = true
 
 [lints]
-workspace = true
 
 [dependencies]
 metrics-counter-runtime-ext = { path = "../integration" }
