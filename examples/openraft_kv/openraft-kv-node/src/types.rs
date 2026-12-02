@@ -3,7 +3,6 @@ use std::collections::BTreeMap;
 use openraft::{
     RaftMetrics,
     alias::{SnapshotMetaOf, VoteOf},
-    raft::InstallSnapshotRequest,
 };
 use serde::{Deserialize, Serialize};
 
@@ -97,7 +96,7 @@ pub struct InstallFullSnapshotBody {
 /// Serialized result of a vote RPC.
 pub type VoteRpcResult = Result<openraft::raft::VoteResponse<TypeConfig>, String>;
 /// Serialized result of an append-entries RPC.
-pub type AppendRpcResult = Result<openraft::raft::AppendEntriesResponse<TypeConfig>, String>;
+pub type AppendRpcResult = Result<openraft::raft::StreamAppendResult<TypeConfig>, String>;
 /// Serialized result of a full-snapshot RPC.
 pub type SnapshotRpcResult = Result<openraft::raft::SnapshotResponse<TypeConfig>, String>;
 /// JSON payload returned by the metrics endpoint.
@@ -108,5 +107,3 @@ pub type InitResult = Result<(), String>;
 pub type AddLearnerResult = Result<(), String>;
 /// JSON payload returned by `/admin/change-membership`.
 pub type ChangeMembershipResult = Result<(), String>;
-/// Request type accepted by the snapshot endpoint.
-pub type InstallSnapshotBody = InstallSnapshotRequest<TypeConfig>;
