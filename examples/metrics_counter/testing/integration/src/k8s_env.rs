@@ -85,7 +85,7 @@ fn prometheus_deployment() -> Deployment {
             name: Some(PROMETHEUS_SERVICE_NAME.to_owned()),
             ..Default::default()
         },
-        spec: Some(DeploymentSpec {
+        spec: DeploymentSpec {
             replicas: Some(1),
             selector: LabelSelector {
                 match_labels: Some(labels.clone()),
@@ -128,7 +128,7 @@ fn prometheus_deployment() -> Deployment {
                 }),
             },
             ..Default::default()
-        }),
+        },
         ..Default::default()
     }
 }

@@ -17,8 +17,8 @@ anyhow                 = "1"
 async-trait            = { workspace = true }
 cfgsync-artifacts      = { workspace = true }
 cfgsync-core           = { workspace = true }
-k8s-openapi            = { features = ["latest"], version = "0.27" }
-kube                   = { default-features = false, features = ["client", "runtime", "rustls-tls"], version = "3.1" }
+k8s-openapi            = { features = ["latest"], version = "0.29" }
+kube                   = { default-features = false, features = ["client", "runtime", "rustls-tls"], version = "5.2" }
 reqwest                = { features = ["json"], workspace = true }
 rustls                 = { default-features = false, features = ["ring"], version = "0.23" }
 serde                  = { workspace = true }

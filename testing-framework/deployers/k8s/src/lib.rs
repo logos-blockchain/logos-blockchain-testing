@@ -7,7 +7,7 @@ mod lifecycle;
 mod manual;
 mod provisioner;
 mod workspace;
-use std::sync::Once;
+use std::{sync::Once, time::Duration};
 
 pub use k8s_openapi;
 
@@ -21,6 +21,18 @@ pub(crate) fn ensure_rustls_provider_installed() {
     RUSTLS_PROVIDER.call_once(|| {
         let _ = rustls::crypto::ring::default_provider().install_default();
     });
+}
+
+const DEFAULT_KUBE_READ_TIMEOUT: Duration = Duration::from_secs(295);
+
+/// Entry point for building a kube client config in this crate.
+pub(crate) async fn infer_kube_config() -> Result<kube::Config, kube::Error> {
+    ensure_rustls_provider_installed();
+    let mut config = kube::Config::infer()
+        .await
+        .map_err(kube::Error::InferConfig)?;
+    config.read_timeout = Some(DEFAULT_KUBE_READ_TIMEOUT);
+    Ok(config)
 }
 
 pub use env::{

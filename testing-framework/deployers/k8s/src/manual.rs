@@ -205,12 +205,9 @@ impl<E: K8sDeployEnv> ManualCluster<E> {
             });
         }
 
-        crate::ensure_rustls_provider_installed();
-        let config = Config::infer()
+        let config = crate::infer_kube_config()
             .await
-            .map_err(|source| ManualClusterError::ClientInit {
-                source: kube::Error::InferConfig(source),
-            })?;
+            .map_err(|source| ManualClusterError::ClientInit { source })?;
         let client = Client::try_from(config.clone())
             .map_err(|source| ManualClusterError::ClientInit { source })?;
         let assets = prepare_stack::<E>(&topology, observability.metrics_otlp_ingest_url.as_ref())
@@ -1083,11 +1080,7 @@ pub(crate) async fn wait_for_replicas(
                 .as_ref()
                 .and_then(|status| status.ready_replicas)
                 .unwrap_or(0);
-            let current = deployment
-                .spec
-                .as_ref()
-                .and_then(|spec| spec.replicas)
-                .unwrap_or(1);
+            let current = deployment.spec.replicas.unwrap_or(1);
             if ready == 0 && current == 0 {
                 Ok(())
             } else {

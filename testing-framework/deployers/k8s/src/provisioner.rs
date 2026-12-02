@@ -197,8 +197,8 @@ fn add_external_clients<E: K8sDeployEnv>(
 }
 
 async fn init_kube_client() -> Result<Client, K8sClusterProvisionerError> {
-    crate::ensure_rustls_provider_installed();
-    Client::try_default()
+    crate::infer_kube_config()
         .await
+        .and_then(Client::try_from)
         .map_err(|source| ManualClusterError::ClientInit { source }.into())
 }
