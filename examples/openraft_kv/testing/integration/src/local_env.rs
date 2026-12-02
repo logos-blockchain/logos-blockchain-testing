@@ -30,8 +30,8 @@ impl LocalDeployerEnv for OpenRaftKvEnv {
             .cloned()
             .unwrap_or_else(|| local_node_config(index, ports.network_port(), BTreeMap::new()));
 
-        // OpenRaft peer config is index-sensitive, so local restarts must rebuild
-        // the full peer map from the current reserved port set.
+        // OpenRaft peer config is index-sensitive, so local restarts must
+        // rebuild the full peer map from the current reserved port set.
         let network_port = ports.network_port();
         config.node_id = index as u64;
         config.http_port = network_port;
