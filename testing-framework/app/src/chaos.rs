@@ -6,7 +6,7 @@ use std::{
 };
 
 use async_trait::async_trait;
-use rand::{Rng as _, seq::SliceRandom as _, thread_rng};
+use rand::{RngExt, rng, seq::IndexedRandom as _};
 use testing_framework_core::scenario::{
     Application, ClusterHandle, DynError, RunContext, Workload,
 };
@@ -140,7 +140,7 @@ impl<E: Application> ClusterRestartChaos<E> {
         };
 
         let spread_secs = spread.as_secs_f64();
-        let offset = thread_rng().gen_range(0.0..=spread_secs);
+        let offset = rng().random_range(0.0..=spread_secs);
 
         self.min_delay
             .checked_add(Duration::from_secs_f64(offset))
@@ -205,7 +205,7 @@ fn pick_available_target(
         .cloned()
         .filter(|target| cooldowns.get(target).is_none_or(|ready| *ready <= now))
         .collect();
-    available.choose(&mut thread_rng()).cloned()
+    available.choose(&mut rng()).cloned()
 }
 
 fn select_target(
@@ -218,7 +218,7 @@ fn select_target(
     }
 
     targets
-        .choose(&mut thread_rng())
+        .choose(&mut rng())
         .cloned()
         .ok_or_else(|| NO_ELIGIBLE_TARGETS.into())
 }

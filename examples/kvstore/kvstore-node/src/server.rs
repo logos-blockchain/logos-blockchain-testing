@@ -42,7 +42,7 @@ pub async fn start_server(config: KvConfig, state: KvState) -> anyhow::Result<()
     let app = Router::new()
         .route("/health/live", get(health_live))
         .route("/health/ready", get(health_ready))
-        .route("/kv/:key", get(get_key).put(put_key))
+        .route("/kv/{key}", get(get_key).put(put_key))
         .route("/internal/snapshot", get(get_snapshot))
         .layer(TraceLayer::new_for_http())
         .with_state(state.clone());

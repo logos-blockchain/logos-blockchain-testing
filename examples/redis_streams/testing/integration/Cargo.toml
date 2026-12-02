@@ -17,7 +17,6 @@ redis = { features = [
   "aio",
   "connection-manager",
   "geospatial",
-  "keep-alive",
   "script",
   "streams",
   "tokio-comp",

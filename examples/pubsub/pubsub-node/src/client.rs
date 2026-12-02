@@ -113,7 +113,7 @@ impl PubSubSession {
 
     async fn send_frame(&mut self, frame: &ClientFrame) -> anyhow::Result<()> {
         self.ws
-            .send(Message::Text(serde_json::to_string(frame)?))
+            .send(Message::Text(serde_json::to_string(frame)?.into()))
             .await?;
         Ok(())
     }

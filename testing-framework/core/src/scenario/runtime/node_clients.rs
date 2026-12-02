@@ -1,4 +1,7 @@
-use rand::{seq::SliceRandom as _, thread_rng};
+use rand::{
+    rng,
+    seq::{IndexedRandom as _, SliceRandom as _},
+};
 
 use super::inventory::NodeInventory;
 use crate::scenario::{Application, DynError};
@@ -52,7 +55,7 @@ impl<E: Application> NodeClients<E> {
     #[must_use]
     /// Choose a random client from the current snapshot.
     pub fn random_client(&self) -> Option<E::NodeClient> {
-        self.with_clients(|clients| clients.choose(&mut thread_rng()).cloned())
+        self.with_clients(|clients| clients.choose(&mut rng()).cloned())
     }
 
     #[must_use]
@@ -91,7 +94,7 @@ impl<E: Application> NodeClients<E> {
 
     fn shuffled_snapshot(&self) -> Vec<E::NodeClient> {
         let mut clients = self.snapshot();
-        clients.shuffle(&mut thread_rng());
+        clients.shuffle(&mut rng());
         clients
     }
 }

@@ -20,7 +20,7 @@ cfgsync-core           = { workspace = true }
 k8s-openapi            = { features = ["latest", "std"], workspace = true }
 kube                   = { features = ["client", "runtime", "rustls-tls"], workspace = true }
 reqwest                = { features = ["json"], workspace = true }
-rustls                 = { features = ["ring"], workspace = true }
+rustls                 = { features = ["aws-lc-rs"], workspace = true }
 serde                  = { features = ["derive", "std"], workspace = true }
 serde_json             = { workspace = true }
 serde_yaml             = { workspace = true }
