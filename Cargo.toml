@@ -72,24 +72,17 @@ testing-framework-runner-k8s     = { default-features = false, path = "testing-f
 testing-framework-runner-local   = { default-features = false, path = "testing-framework/deployers/local" }
 testing-framework-tools          = { default-features = false, path = "tools" }
 # External crates
-async-trait         = { default-features = false, version = "0.1" }
-bytes               = { default-features = false, version = "1.3" }
-hex                 = { default-features = false, version = "0.4.3" }
-libp2p              = { default-features = false, version = "0.55" }
-num-bigint          = { default-features = false, version = "0.4" }
-openraft            = { default-features = true, features = ["serde", "type-alias"], version = "0.10.0-alpha.17" }
-openraft-memstore   = { default-features = true, version = "0.10.0-alpha.17" }
-parking_lot         = { default-features = false, version = "0.12" }
-rand                = { default-features = false, features = ["std", "std_rng"], version = "0.8" }
-reqwest             = { default-features = false, version = "0.12" }
-serde               = { default-features = true, features = ["derive"], version = "1.0" }
-serde_json          = { default-features = false, version = "1.0" }
-serde_path_to_error = { default-features = false, version = "0.1" }
-serde_with          = { default-features = false, version = "3.14.0" }
-serde_yaml          = { default-features = false, version = "0.9.33" }
-tempfile            = { default-features = false, version = "3" }
-thiserror           = { default-features = false, version = "2.0" }
-time                = { default-features = false, version = "0.3" }
-tokio               = { default-features = false, version = "1" }
-tracing             = { default-features = false, version = "0.1" }
-uuid                = { default-features = false, version = "1", features = ["v4"] }
+async-trait       = { default-features = false, version = "0.1" }
+openraft          = { default-features = true, features = ["serde", "type-alias"], version = "0.10.0-alpha.17" }
+openraft-memstore = { default-features = true, version = "0.10.0-alpha.17" }
+parking_lot       = { default-features = false, version = "0.12" }
+rand              = { default-features = false, features = ["std", "std_rng"], version = "0.8" }
+reqwest           = { default-features = false, version = "0.12" }
+serde             = { default-features = true, features = ["derive"], version = "1.0" }
+serde_json        = { default-features = false, version = "1.0" }
+serde_yaml        = { default-features = false, version = "0.9.33" }
+tempfile          = { default-features = false, version = "3" }
+thiserror         = { default-features = false, version = "2.0" }
+tokio             = { default-features = false, version = "1" }
+tracing           = { default-features = false, version = "0.1" }
+uuid              = { default-features = false, features = ["v4"], version = "1" }

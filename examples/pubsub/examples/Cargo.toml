@@ -4,6 +4,9 @@ license.workspace = true
 name              = "pubsub-examples"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [[bin]]
 name = "pubsub_basic_ws_roundtrip"
 path = "src/bin/basic_ws_roundtrip.rs"
@@ -38,6 +41,6 @@ testing-framework-runner-k8s     = { workspace = true }
 
 anyhow             = "1.0"
 serde              = { workspace = true }
-tokio              = { workspace = true, features = ["full"] }
+tokio              = { features = ["full"], workspace = true }
 tracing            = { workspace = true }
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-subscriber = { features = ["env-filter"], version = "0.3" }

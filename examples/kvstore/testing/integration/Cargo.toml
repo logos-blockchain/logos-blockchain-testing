@@ -4,6 +4,9 @@ license.workspace = true
 name              = "kvstore-runtime-ext"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 testing-framework-app            = { workspace = true }
 testing-framework-core           = { workspace = true }

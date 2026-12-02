@@ -4,6 +4,9 @@ license.workspace = true
 name              = "kvstore-runtime-workloads"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 kvstore-node           = { path = "../../kvstore-node" }
 kvstore-runtime-ext    = { path = "../integration" }
@@ -12,5 +15,5 @@ testing-framework-core = { workspace = true }
 
 async-trait = { workspace = true }
 serde       = { workspace = true }
-tokio       = { workspace = true, features = ["full"] }
+tokio       = { features = ["full"], workspace = true }
 tracing     = { workspace = true }

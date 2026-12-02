@@ -60,6 +60,30 @@ jobs:
           restore-keys: ${{ runner.os }}-target-clippy-
       - run: cargo +nightly-2026-09-26 clippy --all --all-targets --all-features -- -D warnings
 
+  cargo-hack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: nightly-2026-09-26
+          components: clippy
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: ${{ runner.os }}-cargo-
+      - uses: actions/cache@v4
+        with:
+          path: target
+          key: ${{ runner.os }}-target-cargo-hack-${{ hashFiles('**/Cargo.lock') }}-nightly-2026-09-26
+          restore-keys: ${{ runner.os }}-target-cargo-hack-
+      - name: Install cargo-hack
+        run: cargo install cargo-hack --locked --version 0.6.46
+      - run: ./hooks/cargo-hack.sh
+
   deny:
     runs-on: ubuntu-latest
     steps:
@@ -75,8 +99,8 @@ jobs:
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: ${{ runner.os }}-cargo-
       - name: Install cargo-deny
-        run: cargo install cargo-deny --locked --version 0.18.9
-      - run: cargo deny check --hide-inclusion-graph -c .cargo-deny.toml --show-stats -D warnings
+        run: cargo install cargo-deny --locked --version 0.20.2
+      - run: cargo deny --locked --config .cargo-deny.toml check --hide-inclusion-graph --show-stats -D warnings
 
   taplo:
     runs-on: ubuntu-latest
@@ -87,7 +111,7 @@ jobs:
           toolchain: nightly-2026-09-26
       - name: Install taplo
         run: |
-          TAPLO_VERSION=0.9.3
+          TAPLO_VERSION=0.10.0
           cargo install taplo-cli --locked --version ${TAPLO_VERSION}
       - run: taplo fmt --check
       - run: taplo lint
@@ -107,5 +131,5 @@ jobs:
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: ${{ runner.os }}-cargo-
       - name: Install cargo-machete
-        run: cargo +nightly-2026-09-26 install --git https://github.com/bnjbvr/cargo-machete --locked cargo-machete
+        run: cargo install cargo-machete --locked --version 0.10.1
       - run: cargo machete

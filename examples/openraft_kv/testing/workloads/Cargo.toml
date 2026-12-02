@@ -4,6 +4,9 @@ license.workspace = true
 name              = "openraft-kv-runtime-workloads"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 anyhow                  = "1.0"
 async-trait             = { workspace = true }
@@ -12,5 +15,5 @@ openraft-kv-runtime-ext = { path = "../integration" }
 testing-framework-app   = { workspace = true }
 testing-framework-core  = { workspace = true }
 thiserror               = "2.0"
-tokio                   = { workspace = true, features = ["full"] }
+tokio                   = { features = ["full"], workspace = true }
 tracing                 = { workspace = true }

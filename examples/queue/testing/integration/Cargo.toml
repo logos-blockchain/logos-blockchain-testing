@@ -4,6 +4,9 @@ license.workspace = true
 name              = "queue-runtime-ext"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 async-trait                      = { workspace = true }
 queue-node                       = { path = "../../queue-node" }

@@ -4,6 +4,9 @@ license.workspace = true
 name              = "metrics-counter-runtime-ext"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 testing-framework-core           = { workspace = true }
 testing-framework-runner-compose = { workspace = true }
@@ -13,6 +16,6 @@ testing-framework-runner-local   = { workspace = true }
 anyhow               = "1.0"
 async-trait          = { workspace = true }
 metrics-counter-node = { path = "../../metrics-counter-node" }
-reqwest              = { workspace = true, features = ["json"] }
+reqwest              = { features = ["json"], workspace = true }
 serde                = { workspace = true }
 serde_yaml           = { workspace = true }

@@ -1,40 +1,53 @@
 repos:
   - repo: https://github.com/doublify/pre-commit-rust
-    rev: v1.0
+    rev: eeee35a89e69d5772bdee97db1a6a898467b686e # 1.0
     hooks:
       - id: fmt
         # We're running `fmt` with `--all` and `pass_filenames: false` to format the entire workspace at once.
         # Otherwise, `pre-commit` passes staged files one by one, which can lead to inconsistent results
         # due to, presumably, the lack of full workspace context.
-        entry: cargo +nightly-2026-09-26 fmt
+        entry: cargo +nightly-2026-09-26 fmt --all
         pass_filenames: false
       - id: clippy
-        args: ["--all", "--all-targets", "--all-features", "--", "-D", "warnings"]
+        name: cargo clippy
+        args:
+          ["--all", "--all-targets", "--all-features", "--", "-D", "warnings"]
+        pass_filenames: false
   - repo: https://github.com/EmbarkStudios/cargo-deny
-    rev: 0.18.9
+    rev: bca0dde53651ee946720e4540b5ce2610bec8f06 # 0.20.2
     hooks:
       - id: cargo-deny
         args:
+          - --locked
+          - --config
+          - .cargo-deny.toml
           - check
           - --hide-inclusion-graph
-          - -c
-          - .cargo-deny.toml
           - --show-stats
           - -D
           - warnings
-  - repo: https://github.com/ComPWA/taplo-pre-commit
-    rev: v0.9.3
-    hooks:
-      - id: taplo-format
-      - id: taplo-lint
   - repo: https://github.com/bnjbvr/cargo-machete
-    rev: ba1bcd4 # No tag yet with .pre-commit-hooks.yml
+    rev: 431e75731b681a69a4cfdeb1315b505778bb5c70 # 0.10.1
     hooks:
       - id: cargo-machete
   - repo: local
     hooks:
+      # Taplo runs through a local script instead of `ComPWA/taplo-pre-commit` because that hook installs an outdated
+      # version from PyPI, stuck at 0.9.3 (https://github.com/tamasfe/taplo/issues/805), while the CI uses 0.10.0.
+      - id: taplo-format
+        name: taplo fmt
+        language: script
+        entry: ./scripts/taplo.sh fmt
+        types: [toml]
+        require_serial: true
+      - id: taplo-lint
+        name: taplo lint
+        language: script
+        entry: ./scripts/taplo.sh lint
+        types: [toml]
+        require_serial: true
       - id: cargo-hack-check
         language: script
-        name: cargo hack check
+        name: cargo hack clippy
         entry: ./hooks/cargo-hack.sh
         stages: [manual]

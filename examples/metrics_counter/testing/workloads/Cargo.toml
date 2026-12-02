@@ -4,6 +4,9 @@ license.workspace = true
 name              = "metrics-counter-runtime-workloads"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 metrics-counter-runtime-ext = { path = "../integration" }
 testing-framework-app       = { workspace = true }
@@ -12,5 +15,5 @@ testing-framework-core      = { workspace = true }
 async-trait = { workspace = true }
 serde       = { workspace = true }
 serde_json  = { workspace = true }
-tokio       = { workspace = true, features = ["full"] }
+tokio       = { features = ["full"], workspace = true }
 tracing     = { workspace = true }

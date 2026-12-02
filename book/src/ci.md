@@ -16,7 +16,8 @@ Runs on every push and pull request, with per-ref concurrency cancellation. All 
 |---|---|---|
 | `fmt` | `cargo +nightly-2026-09-26 fmt --all -- --check` | formatting |
 | `clippy` | `cargo clippy --all --all-targets --all-features -- -D warnings` | lints, warnings as errors |
-| `deny` | `cargo deny check -c .cargo-deny.toml --show-stats -D warnings` | licenses, advisories, bans |
+| `cargo-hack` | `./hooks/cargo-hack.sh` | clippy on every feature combination |
+| `deny` | `cargo deny --locked --config .cargo-deny.toml check --hide-inclusion-graph --show-stats -D warnings` | licenses, advisories, bans |
 | `taplo` | `taplo fmt --check` and `taplo lint` | TOML formatting and lints |
 | `machete` | `cargo machete` | unused dependencies |
 

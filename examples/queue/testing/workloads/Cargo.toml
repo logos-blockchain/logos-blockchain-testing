@@ -4,6 +4,9 @@ license.workspace = true
 name              = "queue-runtime-workloads"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [dependencies]
 async-trait            = { workspace = true }
 queue-node             = { path = "../../queue-node" }
@@ -11,5 +14,5 @@ queue-runtime-ext      = { path = "../integration" }
 serde                  = { workspace = true }
 testing-framework-app  = { workspace = true }
 testing-framework-core = { workspace = true }
-tokio                  = { workspace = true, features = ["full"] }
+tokio                  = { features = ["full"], workspace = true }
 tracing                = { workspace = true }

@@ -4,6 +4,9 @@ license.workspace = true
 name              = "queue-examples"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [[bin]]
 name = "queue_basic_convergence"
 path = "src/bin/basic_convergence.rs"
@@ -35,6 +38,6 @@ queue-runtime-workloads          = { path = "../testing/workloads" }
 testing-framework-app            = { workspace = true }
 testing-framework-core           = { workspace = true }
 testing-framework-runner-compose = { workspace = true }
-tokio                            = { workspace = true, features = ["full"] }
+tokio                            = { features = ["full"], workspace = true }
 tracing                          = { workspace = true }
-tracing-subscriber               = { version = "0.3", features = ["env-filter"] }
+tracing-subscriber               = { features = ["env-filter"], version = "0.3" }

@@ -4,21 +4,24 @@ license.workspace = true
 name              = "kvstore-node"
 version.workspace = true
 
+[lints]
+workspace = true
+
 [[bin]]
 name = "kvstore-node"
 path = "src/main.rs"
 
 [dependencies]
 axum       = "0.7"
-tower-http = { version = "0.6", features = ["trace"] }
+tower-http = { features = ["trace"], version = "0.6" }
 
 serde      = { workspace = true }
 serde_yaml = { workspace = true }
 
-tokio              = { workspace = true, features = ["full"] }
+tokio              = { features = ["full"], workspace = true }
 tracing            = { workspace = true }
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-subscriber = { features = ["env-filter"], version = "0.3" }
 
 anyhow  = "1.0"
-clap    = { version = "4.0", features = ["derive"] }
-reqwest = { workspace = true, features = ["json"] }
+clap    = { features = ["derive"], version = "4.0" }
+reqwest = { features = ["json"], workspace = true }

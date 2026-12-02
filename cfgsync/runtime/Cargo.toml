@@ -18,7 +18,7 @@ axum              = { default-features = false, features = ["http1", "http2", "t
 cfgsync-adapter   = { workspace = true }
 cfgsync-artifacts = { workspace = true }
 cfgsync-core      = { workspace = true }
-clap              = { version = "4", features = ["derive"] }
+clap              = { features = ["derive"], version = "4" }
 serde             = { workspace = true }
 serde_yaml        = { workspace = true }
 thiserror         = { workspace = true }
