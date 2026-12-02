@@ -20,12 +20,12 @@ name = "metrics_counter_k8s_manual_prometheus"
 path = "src/bin/k8s_manual_prometheus.rs"
 
 [dependencies]
-anyhow                            = "1.0"
+anyhow                            = { features = ["std"], workspace = true }
 metrics-counter-node              = { path = "../metrics-counter-node" }
 metrics-counter-runtime-ext       = { path = "../testing/integration" }
 metrics-counter-runtime-workloads = { path = "../testing/workloads" }
 reqwest                           = { features = ["json"], workspace = true }
-serde                             = { workspace = true }
+serde                             = { features = ["derive", "std"], workspace = true }
 serde_json                        = { workspace = true }
 testing-framework-app             = { workspace = true }
 testing-framework-core            = { workspace = true }
@@ -34,4 +34,4 @@ testing-framework-runner-k8s      = { workspace = true }
 
 tokio              = { features = ["full"], workspace = true }
 tracing            = { workspace = true }
-tracing-subscriber = { features = ["env-filter"], version = "0.3" }
+tracing-subscriber = { features = ["ansi", "env-filter", "fmt", "smallvec", "std", "tracing-log"], workspace = true }

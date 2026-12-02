@@ -16,4 +16,4 @@ testing-framework-runner-local   = { workspace = true }
 
 async-trait  = { workspace = true }
 kvstore-node = { path = "../../kvstore-node" }
-serde        = { workspace = true }
+serde        = { features = ["derive", "std"], workspace = true }

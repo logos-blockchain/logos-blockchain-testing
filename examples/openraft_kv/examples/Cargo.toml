@@ -20,7 +20,7 @@ name = "openraft_kv_k8s_failover"
 path = "src/bin/k8s_failover.rs"
 
 [dependencies]
-anyhow                           = "1.0"
+anyhow                           = { features = ["std"], workspace = true }
 openraft-kv-node                 = { path = "../openraft-kv-node" }
 openraft-kv-runtime-ext          = { path = "../testing/integration" }
 openraft-kv-runtime-workloads    = { path = "../testing/workloads" }
@@ -31,4 +31,4 @@ testing-framework-runner-k8s     = { workspace = true }
 testing-framework-runner-local   = { workspace = true }
 tokio                            = { features = ["full"], workspace = true }
 tracing                          = { workspace = true }
-tracing-subscriber               = { features = ["env-filter"], version = "0.3" }
+tracing-subscriber               = { features = ["ansi", "env-filter", "fmt", "smallvec", "std", "tracing-log"], workspace = true }

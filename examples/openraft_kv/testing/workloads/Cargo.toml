@@ -8,12 +8,12 @@ version.workspace = true
 workspace = true
 
 [dependencies]
-anyhow                  = "1.0"
+anyhow                  = { features = ["std"], workspace = true }
 async-trait             = { workspace = true }
 openraft-kv-node        = { path = "../../openraft-kv-node" }
 openraft-kv-runtime-ext = { path = "../integration" }
 testing-framework-app   = { workspace = true }
 testing-framework-core  = { workspace = true }
-thiserror               = "2.0"
+thiserror               = { features = ["std"], workspace = true }
 tokio                   = { features = ["full"], workspace = true }
 tracing                 = { workspace = true }

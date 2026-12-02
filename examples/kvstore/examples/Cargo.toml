@@ -37,11 +37,11 @@ testing-framework-core           = { workspace = true }
 testing-framework-runner-compose = { workspace = true }
 testing-framework-runner-k8s     = { workspace = true }
 
-anyhow             = "1.0"
-serde              = { workspace = true }
+anyhow             = { features = ["std"], workspace = true }
+serde              = { features = ["derive", "std"], workspace = true }
 tokio              = { features = ["full"], workspace = true }
 tracing            = { workspace = true }
-tracing-subscriber = { features = ["env-filter"], version = "0.3" }
+tracing-subscriber = { features = ["ansi", "env-filter", "fmt", "smallvec", "std", "tracing-log"], workspace = true }
 
 [dev-dependencies]
 testing-framework-runner-local = { workspace = true }

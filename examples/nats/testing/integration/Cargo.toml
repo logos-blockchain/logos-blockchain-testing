@@ -12,7 +12,20 @@ testing-framework-core           = { workspace = true }
 testing-framework-runner-compose = { workspace = true }
 testing-framework-runner-local   = { workspace = true }
 
-async-nats  = "0.47"
+async-nats = { features = [
+  "crypto",
+  "jetstream",
+  "kv",
+  "nkeys",
+  "nuid",
+  "object-store",
+  "ring",
+  "server_2_10",
+  "server_2_11",
+  "server_2_12",
+  "service",
+  "websockets",
+], workspace = true }
 async-trait = { workspace = true }
-reqwest     = { features = ["json"], workspace = true }
-serde       = { workspace = true }
+reqwest = { features = ["json"], workspace = true }
+serde = { features = ["derive", "std"], workspace = true }

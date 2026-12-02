@@ -16,5 +16,5 @@ testing-framework-runner-local   = { workspace = true }
 
 async-trait = { workspace = true }
 pubsub-node = { path = "../../pubsub-node" }
-serde       = { workspace = true }
+serde       = { features = ["derive", "std"], workspace = true }
 tokio       = { workspace = true }

@@ -11,7 +11,7 @@ workspace = true
 async-trait            = { workspace = true }
 queue-node             = { path = "../../queue-node" }
 queue-runtime-ext      = { path = "../integration" }
-serde                  = { workspace = true }
+serde                  = { features = ["derive", "std"], workspace = true }
 testing-framework-app  = { workspace = true }
 testing-framework-core = { workspace = true }
 tokio                  = { features = ["full"], workspace = true }
