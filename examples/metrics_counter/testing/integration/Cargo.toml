@@ -5,7 +5,6 @@ name              = "metrics-counter-runtime-ext"
 version.workspace = true
 
 [lints]
-workspace = true
 
 [dependencies]
 testing-framework-core           = { workspace = true }

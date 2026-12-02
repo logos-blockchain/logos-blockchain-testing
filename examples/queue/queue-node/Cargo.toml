@@ -5,7 +5,6 @@ name              = "queue-node"
 version.workspace = true
 
 [lints]
-workspace = true
 
 [[bin]]
 name = "queue-node"
